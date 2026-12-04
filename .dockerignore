@@ -1,0 +1,9 @@
+.git
+.idea
+target
+postman
+*.md
+*.sh
+mvnw
+mvnw.cmd
+e-commerce.db

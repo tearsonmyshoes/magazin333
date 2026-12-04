@@ -12,7 +12,45 @@ The API has two roles:
 Browsing and filtering products is public. Product changes require an admin
 token.
 
-## Run
+## Run everything with Docker Compose
+
+Build the Spring Boot image and start it together with PostgreSQL and Redis:
+
+```bash
+docker compose up --build
+```
+
+The API is available at `http://localhost:8080`. If that host port is taken, set
+`APP_PORT` or add it to a `.env` file:
+
+```bash
+APP_PORT=8081 docker compose up --build
+```
+
+In PowerShell:
+
+```powershell
+$env:APP_PORT = '8081'
+docker compose up --build
+```
+
+To run in the background:
+
+```bash
+docker compose up -d --build
+```
+
+The app waits for Postgres and Redis to become healthy before starting. It uses
+the Compose service names (`postgres` and `redis`) for networking; the `DB_*` and
+`REDIS_*` environment variables in `compose.yaml` can be changed if needed.
+
+To stop everything and remove the database/cache volumes:
+
+```bash
+docker compose down -v
+```
+
+## Running locally
 
 Requirements: JDK 17+ and Docker (for the local PostgreSQL and Redis
 containers) or existing PostgreSQL 14+ and Redis servers.
@@ -20,7 +58,7 @@ containers) or existing PostgreSQL 14+ and Redis servers.
 Start PostgreSQL and Redis with Docker Compose:
 
 ```bash
-docker compose up -d
+docker compose up -d postgres redis
 ```
 
 This starts PostgreSQL on `localhost:5433` (database `ecommerce`, user/password
